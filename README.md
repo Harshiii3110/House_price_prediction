@@ -7,11 +7,16 @@
 <p>
   <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white" alt="Pandas">
+  <img src="https://img.shields.io/badge/NumPy-Numerical%20Computing-013243?logo=numpy&logoColor=white" alt="NumPy">
   <img src="https://img.shields.io/badge/Scikit--Learn-Machine%20Learning-F7931E?logo=scikitlearn&logoColor=white" alt="Scikit-learn">
   <img src="https://img.shields.io/badge/Matplotlib-Visualization-11557C" alt="Matplotlib">
   <img src="https://img.shields.io/badge/Seaborn-Statistical%20Plots-4C72B0" alt="Seaborn">
   <img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white" alt="Jupyter">
-  <img src="https://img.shields.io/badge/Project-Completed-2E8B57" alt="Project Completed">
+  <img src="https://img.shields.io/badge/Linear%20Regression-R²%2081.24%25-2874A6" alt="Linear Regression R2">
+  <img src="https://img.shields.io/badge/Ridge%20Regression-R²%2081.22%25-2874A6" alt="Ridge Regression R2">
+  <img src="https://img.shields.io/badge/Decision%20Tree-R²%2070.84%25-D68910" alt="Decision Tree R2">
+  <img src="https://img.shields.io/badge/Random%20Forest%20Initial-R²%2079.88%25-228B22" alt="Initial Random Forest R2">
+  <img src="https://img.shields.io/badge/Tuned%20Random%20Forest-R²%2083.62%25-2E8B57" alt="Tuned Random Forest R2">
 </p>
 
 **Predicting residential property prices using supervised machine learning**
@@ -28,9 +33,11 @@ This project develops an end-to-end Machine Learning regression system to estima
 
 The project covers the complete Machine Learning lifecycle, beginning with dataset inspection and exploratory data analysis, followed by data preparation, feature engineering, preprocessing, model development, cross-validation, hyperparameter tuning, and final model evaluation.
 
-Multiple regression algorithms are implemented and compared against a simple baseline model. A tuned Random Forest Regressor is selected based on its cross-validation performance.
+Five regression algorithms are implemented and compared against a baseline model. A tuned Random Forest Regressor is selected based on its cross-validation performance.
 
-The final model achieves an **R² score of 0.8237** on the held-out test dataset, with a Mean Absolute Error of approximately USD 94,520.
+The final model achieves an **R² score of 0.8362 (83.62%)** on the held-out test dataset.
+
+> Note: The percentages in the model badges represent R² scores, not classification accuracy. The Random Forest badge represents the final tuned model; its initial model result was 79.88%.
 
 ## At a Glance
 
@@ -48,10 +55,10 @@ The final model achieves an **R² score of 0.8237** on the held-out test dataset
 | Models Evaluated | 5 |
 | Cross-Validation | 5-Fold |
 | Final Model | Tuned Random Forest Regressor |
-| Test R² Score | **0.8237** |
-| Test MAE | **USD 94,520.46** |
-| Test RMSE | **USD 163,236.45** |
-| Exported Visualizations | 7 |
+| Test R² Score | **83.62%** |
+| Test MAE | **USD 85,946.08** |
+| Test RMSE | **USD 157,380.23** |
+| Exported Visualizations | **16** |
 | Programming Language | Python |
 
 ## Table of Contents
@@ -72,10 +79,11 @@ The final model achieves an **R² score of 0.8237** on the held-out test dataset
 14. [Error Analysis and Failure Cases](#error-analysis-and-failure-cases)
 15. [Prediction System and Model Saving](#prediction-system-and-model-saving)
 16. [Limitations and Assumptions](#limitations-and-assumptions)
-17. [Repository Structure](#repository-structure)
-18. [Installation and Execution](#installation-and-execution)
-19. [Future Improvements](#future-improvements)
-20. [Conclusion](#conclusion)
+17. [Visualization Gallery](#visualization-gallery)
+18. [Repository Structure](#repository-structure)
+19. [Installation and Execution](#installation-and-execution)
+20. [Future Improvements](#future-improvements)
+21. [Conclusion](#conclusion)
 
 ---
 
@@ -451,14 +459,14 @@ Best parameters:
 
 | Parameter | Selected Value |
 |---|---|
-| `n_estimators` | 30 |
-| `max_depth` | 12 |
+| `n_estimators` | 40 |
+| `max_depth` | 15 |
 | `min_samples_split` | 5 |
 | `min_samples_leaf` | 2 |
 | `max_features` | `sqrt` |
 | `random_state` | 42 |
 
-Best three-fold tuning RMSE: **USD 159,764.51**
+Best three-fold tuning RMSE: **USD 151,129.46**
 
 The selected Random Forest configuration was subsequently evaluated using the same five-fold cross-validation procedure as the other tuned models.
 
@@ -500,7 +508,7 @@ All tuned models were evaluated using five-fold cross-validation.
 
 | Model | Mean MAE (USD) | Mean RMSE (USD) | Mean R² |
 |---|---:|---:|---:|
-| Random Forest | **89,002.07** | **155,502.01** | **0.81** |
+| Random Forest | **82,715.38** | **150,138.99** | **0.83** |
 | Linear Regression | 94,236.79 | 158,468.12 | 0.81 |
 | Ridge Regression | 94,253.74 | 158,468.56 | 0.81 |
 | Decision Tree | 91,851.07 | 167,199.45 | 0.78 |
@@ -513,25 +521,11 @@ The selected Random Forest model was evaluated on the held-out test dataset.
 
 | Metric | Final Test Result |
 |---|---:|
-| MAE | **USD 94,520.46** |
-| RMSE | **USD 163,236.45** |
-| R² | **0.8237** |
+| MAE | **USD 85,946.08** |
+| RMSE | **USD 157,380.23** |
+| R² | **0.8362 (83.62%)** |
 
-The final test R² indicates that the model explains approximately **82.37% of the variation** in house prices in the held-out test dataset.
-
-### Actual vs Predicted Prices
-
-![Actual vs Predicted Prices](visualizations/model_evaluation/actual_vs_predicted.png)
-
-The scatter plot compares actual house prices with the predictions generated by the final model.
-
-Points closer to the diagonal reference line indicate more accurate predictions. Many predictions are reasonably close to their actual values, while some expensive properties have larger deviations.
-
-### Model Comparison by RMSE
-
-![Model Comparison RMSE](visualizations/model_evaluation/model_comparison_rmse.png)
-
-This visualization compares model RMSE values and helps identify the models with lower prediction errors.
+The final test R² indicates that the model explains approximately **83.62% of the variation** in house prices in the held-out test dataset.
 
 ---
 
@@ -545,37 +539,33 @@ Two approaches were used.
 
 The Random Forest model's built-in `feature_importances_` attribute was used to calculate impurity-based feature importance.
 
-![Impurity Feature Importance](visualizations/feature_importance/impurity_feature_importance.png)
-
 The leading features included:
 
 | Feature | Approximate Importance |
 |---|---:|
-| `sqft_living` | 0.20 |
-| `grade` | 0.14 |
+| `sqft_living` | 0.19 |
+| `grade` | 0.15 |
 | `lat` | 0.09 |
-| `living_area_per_bedroom` | 0.09 |
-| `sqft_living15` | 0.08 |
-| `bathrooms` | 0.07 |
-| `view` | 0.05 |
+| `living_area_per_bedroom` | 0.08 |
+| `bathrooms` | 0.08 |
+| `sqft_living15` | 0.07 |
+| `view` | 0.04 |
 
 ### 2. Permutation Feature Importance
 
 Permutation importance measures how much model performance changes when an individual feature is shuffled.
 
-![Permutation Feature Importance](visualizations/feature_importance/permutation_feature_importance.png)
-
 Leading features based on permutation importance included:
 
 | Feature | Importance |
 |---|---:|
-| `sqft_living` | 54,204.81 |
-| `lat` | 47,462.85 |
-| `grade` | 42,042.39 |
-| `zipcode_region` | 21,191.20 |
-| `sqft_living15` | 19,586.68 |
-| `long` | 16,568.38 |
-| `living_area_per_bedroom` | 14,234.19 |
+| `lat` | 52,217.28 |
+| `grade` | 50,237.04 |
+| `sqft_living` | 45,983.86 |
+| `zipcode_region` | 21,567.52 |
+| `long` | 17,197.49 |
+| `sqft_living15` | 15,446.74 |
+| `living_area_per_bedroom` | 13,117.07 |
 
 ### Key Observations
 
@@ -595,15 +585,11 @@ Error analysis was conducted to understand where the model performs well and whe
 
 ### 1. Residual Distribution
 
-![Residual Distribution](visualizations/model_evaluation/residual_distribution.png)
-
 Residuals were calculated as actual price minus predicted price.
 
 The residual distribution is concentrated around zero but has long tails, indicating that a smaller number of properties have substantially larger prediction errors.
 
 ### 2. Residuals vs Predicted Prices
-
-![Residuals vs Predicted](visualizations/model_evaluation/residuals_vs_predicted.png)
 
 The residual plot helps identify patterns in prediction errors.
 
@@ -611,16 +597,14 @@ The spread of errors increases at higher predicted prices, suggesting possible h
 
 ### 3. Prediction Error Across Price Groups
 
-![Error by Price Group](visualizations/model_evaluation/error_by_price_group.png)
-
 The model was also evaluated across four price groups.
 
 | Price Group | Records | MAE (USD) | RMSE (USD) |
 |---|---:|---:|---:|
-| Low Price | 1,085 | 68,839.19 | 84,460.00 |
-| Lower-Middle | 1,085 | 53,826.08 | 72,244.98 |
-| Upper-Middle | 1,075 | 69,939.67 | 99,592.78 |
-| High Price | 1,078 | 185,839.51 | 290,744.37 |
+| Low Price | 1,085 | 56,424.13 | 73,957.40 |
+| Lower-Middle | 1,085 | 49,088.06 | 67,449.76 |
+| Upper-Middle | 1,075 | 65,418.59 | 97,164.60 |
+| High Price | 1,078 | 173,227.45 | 282,538.46 |
 
 ### Observed Failure Cases
 
@@ -639,7 +623,7 @@ The final trained preprocessing and prediction pipeline was saved using Joblib.
 
 **Saved model location:**
 
-` saved_models/best_house_price_model.pkl `
+`saved_models/best_house_price_model.pkl`
 
 The saved pipeline includes the fitted preprocessing transformations and the selected Random Forest Regressor.
 
@@ -672,9 +656,9 @@ The notebook also demonstrates batch prediction using sample property inputs.
 
 | Sample | Bedrooms | Bathrooms | Living Area (sqft) | Grade | Predicted Price (USD) |
 |---|---:|---:|---:|---:|---:|
-| House 1 | 3 | 2 | 1,800 | 7 | 559,210.13 |
-| House 2 | 4 | 3 | 2,500 | 8 | 637,387.71 |
-| House 3 | 2 | 1 | 1,000 | 6 | 415,241.77 |
+| House 1 | 3 | 2 | 1,800 | 7 | 523,030.25 |
+| House 2 | 4 | 3 | 2,500 | 8 | 678,888.77 |
+| House 3 | 2 | 1 | 1,000 | 6 | 378,240.95 |
 
 These are illustrative sample inputs used to demonstrate the prediction function. They are not verified market valuations for actual properties.
 
@@ -721,6 +705,88 @@ The model's performance is measured on a held-out sample from the same historica
 
 ---
 
+## Visualization Gallery
+
+The project includes **16 exported visualizations**, saved as high-resolution PNG files at 300 DPI and organized into four categories.
+
+### 1. Exploratory Data Analysis
+
+**House Price Distribution**
+
+![House Price Distribution](visualizations/eda/price_distribution.png)
+
+**Living Area vs House Price**
+
+![Living Area vs House Price](visualizations/eda/living_area_vs_price.png)
+
+**House Price Across Property Grades**
+
+![House Price by Grade](visualizations/eda/price_by_grade.png)
+
+**Distribution of Bedrooms**
+
+![Bedroom Distribution](visualizations/eda/bedroom_distribution.png)
+
+### 2. Correlation Analysis
+
+**Correlation Heatmap**
+
+![Correlation Heatmap](visualizations/correlation/correlation_heatmap.png)
+
+### 3. Model Performance Analysis
+
+**Initial Regression Model Comparison**
+
+![Initial Model Comparison](visualizations/model_evaluation/initial_model_comparison.png)
+
+**Tuned Regression Model Comparison**
+
+![Tuned Model Comparison](visualizations/model_evaluation/tuned_model_comparison.png)
+
+**Five-Fold Cross-Validation RMSE Comparison**
+
+![Cross Validation RMSE](visualizations/model_evaluation/model_comparison_rmse.png)
+
+### 4. Learning Curve Analysis
+
+**RMSE Learning Curves — All Five Models**
+
+![RMSE Learning Curves](visualizations/model_evaluation/all_models_rmse_learning_curves.png)
+
+**MAE Learning Curves — All Five Models**
+
+![MAE Learning Curves](visualizations/model_evaluation/all_models_mae_learning_curves.png)
+
+### 5. Prediction and Residual Analysis
+
+**Actual vs Predicted House Prices**
+
+![Actual vs Predicted](visualizations/model_evaluation/actual_vs_predicted.png)
+
+**Distribution of Residuals**
+
+![Residual Distribution](visualizations/model_evaluation/residual_distribution.png)
+
+**Residuals vs Predicted Prices**
+
+![Residuals vs Predicted](visualizations/model_evaluation/residuals_vs_predicted.png)
+
+**Prediction Error Across House Price Groups**
+
+![Error Across Price Groups](visualizations/model_evaluation/error_by_price_group.png)
+
+### 6. Feature Importance Analysis
+
+**Impurity-Based Feature Importance**
+
+![Impurity Feature Importance](visualizations/feature_importance/impurity_feature_importance.png)
+
+**Permutation Feature Importance**
+
+![Permutation Feature Importance](visualizations/feature_importance/permutation_feature_importance.png)
+
+---
+
 ## Repository Structure
 
 ```text
@@ -736,14 +802,23 @@ House_price_prediction/
 └── visualizations/
     │
     ├── eda/
+    │   ├── price_distribution.png
+    │   ├── living_area_vs_price.png
+    │   ├── bedroom_distribution.png
+    │   └── price_by_grade.png
     │
     ├── correlation/
+    │   └── correlation_heatmap.png
     │
     ├── model_evaluation/
     │   ├── actual_vs_predicted.png
+    │   ├── all_models_rmse_learning_curves.png
+    │   ├── all_models_mae_learning_curves.png
     │   ├── error_by_price_group.png
-    │   ├── model_comparison_rmse.png
     │   ├── residual_distribution.png
+    │   ├── model_comparison_rmse.png
+    │   ├── tuned_model_comparison.png
+    │   ├── initial_model_comparison.png
     │   └── residuals_vs_predicted.png
     │
     └── feature_importance/
@@ -824,9 +899,9 @@ Five models were evaluated, and the tuned Random Forest Regressor achieved the s
 
 The final model obtained:
 
-- **Test MAE:** USD 94,520.46
-- **Test RMSE:** USD 163,236.45
-- **Test R²:** 0.8237
+- **Test MAE:** USD 85,946.08
+- **Test RMSE:** USD 157,380.23
+- **Test R²:** 0.8362 (83.62%)
 
 The project also demonstrates the importance of comparing against a baseline, preventing data leakage, analyzing prediction errors, and documenting the limitations of a Machine Learning model.
 
@@ -836,9 +911,13 @@ Overall, this project demonstrates the complete Machine Learning lifecycle, from
 
 <div align="center">
 
-**Project:** House Price Prediction  
-**Domain:** Machine Learning  
-**Problem Type:** Regression  
-**Notebook:** `House_price_prediction.ipynb`
+
+
+
+**House Price Prediction & Analysis**
+
+*Machine Learning | Regression*
+
+*Turning housing data into meaningful price predictions.*
 
 </div>
